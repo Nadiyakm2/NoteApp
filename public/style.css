@@ -1,0 +1,57 @@
+body {
+	background-color: ivory;
+	font-family: 'jost', sans-serif;
+}
+
+.navbar-brand {
+	font-size: 1.4rem;
+	letter-spacing: 0.5px;
+}
+
+.note-form {
+	max-width: 600px;
+	background-color: #fff;
+	border-radius: 10px;
+}
+
+.note-card {
+	background-color: #ffffff;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.note-card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.btn {
+	border-radius: 8px;
+	font-weight: 500;
+}
+
+.card {
+	background-color: rgb(213, 223, 185);
+	width: 80%;
+	border-radius: 20px;
+}
+#head {
+	color: rgb(184, 173, 112);
+}
+#updateBtn {
+	background-color: #81a66e;
+}
+#noteInput {
+	background-color: #e6efd3;
+}
+.addBtn {
+	background-color: #46593d;
+}
+.deleteBtn {
+	background-color: #cf8080;
+}
+.addContainer {
+	border-radius: 25px;
+}
+#p {
+	color: rgb(132, 129, 129);
+	font-size: large;
+}

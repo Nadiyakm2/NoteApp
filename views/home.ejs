@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>NoteApp</title>
+		<link rel="icon" type="image/x-icon" href="/images/favicon.jpg" />
+		<!-- googleFont  -->
+		<style>
+			@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Oxanium:wght@200..800&display=swap');
+		</style>
+
+		<!-- bootstrap local -->
+		<link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css" />
+
+		<!-- custom css -->
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<!-- navbar -->
+		<nav class="navbar navbar-expand-sm bg-dark navbar-dark shadow-sm">
+			<div class="container">
+				<a class="navbar-brand fw-bold" href="#">NoteApp</a>
+				<ul class="navbar-nav ms-auto">
+					<li class="nav-item">
+						<a class="nav-link active" href="#">Home</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">Notes</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">About</a>
+					</li>
+				</ul>
+			</div>
+		</nav>
+
+		<!-- main container -->
+		<div class="container my-5">
+			<h1 id="head" class="text-center mb-3 fw-bold py-5">Welcome to NoteApp</h1>
+			<p id="p" class="text-center mb-4">Maintain your notes easily</p>
+
+			<!-- main note input form -->
+			<form action="/add" method="post" class="note-form shadow-sm p-4 rounded mx-auto">
+				<div class="input-group">
+					<input
+						id="noteInput"
+						name="newNote"
+						type="text"
+						class="form-control form-control-lg addContainer"
+						placeholder="Enter a new note..."
+						required
+					/>
+					<div class="input-group-append">
+						<button  class="btn btn-success px-4 addContainer addBtn" type="submit">Add</button>
+					</div>
+				</div>
+			</form>
+
+			<!-- notes display container -->
+			<div id="noteContainer" class="row mt-5">
+        <!-- empty note -->
+				 <% if (notes.length === 0) { %> 
+					<p class="text-center text-muted">No notes yet. Add one!</p>
+				<% } else { %>
+
+					<% notes.forEach((note, index) => { %>
+
+            <!-- populating  -->
+						<div class="col-md-6 mb-4">
+							<div class="card shadow-sm border-0 note-card">
+								<div class="card-body">
+									<p class="card-text"><%= note %></p>
+
+									<form action="/delete/<%= index %>" method="post" class="d-form">
+
+                    <!-- dlt btn -->
+										<button   class="btn btn-outline-light btn-sm deleteBtn">Delete</button>
+
+                    <!-- update -->
+									</form>
+                  <form><button id='updateBtn'  type="button" class="btn btn-outline-light btn-sm update-btn" data-toggle="modal" data-target="#updateModal" data-index="<%= index %>"
+                    data-note="<%= note %>">
+                    update
+                  </button></form>
+                  
+								</div>
+							</div>
+						</div>
+					<% }) %>
+				<% } %>
+      </div>
+    </div>
+     
+
+			<!-- The Modal -->
+  	<div class="modal fade" id="updateModal">
+			<div class="modal-dialog modal-dialog-centered">
+					<div class="modal-content">
+						<!-- Modal Header -->
+            <form id="updating-form" method="post">
+              <div class="modal-header">
+                <h4 class="modal-title">Edit your note</h4>
+          
+							<button type="button" class="close" data-dismiss="modal">×</button>
+              </div>
+              <!-- Modal body -->
+              <div class="modal-body"><input 	
+                type="text"
+								name="noteToUpdate"
+								id="noteToUpdate"
+								class="form-control"></div>
+                <div class="modal-footer">
+                  <!-- addbtns style used here -->
+							<button  type="submit" class="btn addBtn">Save</button>
+						</div>
+            </form> 
+
+				
+						<!-- Modal footer -->
+						
+            <div class="modal-footer">
+               <!-- dlt btns style used here -->
+							<button  type="button" class="btn deleteBtn"  data-dismiss="modal">Cancel</button>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+	   <script>
+			const updateButtons = document.querySelectorAll('.update-btn');
+			const updateForm = document.getElementById('updating-form');
+			const updateNoteInput = document.getElementById('noteToUpdate');
+
+			updateButtons.forEach((button) => {
+				button.addEventListener('click', () => {
+					const index = button.getAttribute('data-index');
+					const note = button.getAttribute('data-note');
+
+					updateForm.action = `/update/${index}`;
+					updateNoteInput.value = note;
+				});
+			});
+		</script>
+	<!-- JS Files -->
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+		<script src="/bootstrap/js/bootstrap.min.js"></script>
+   
+	</body>
+</html>
